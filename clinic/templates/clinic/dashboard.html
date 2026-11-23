@@ -1,0 +1,60 @@
+{% extends "clinic/base.html" %}
+{% block title %}Dashboard | MediConnect{% endblock %}
+{% block content %}
+<h1>MediConnect dashboard</h1>
+<p class="message">{{ unread_notifications }} unread notification{{ unread_notifications|pluralize }}.</p>
+
+<div class="grid">
+    <section>
+        <h2>Doctors</h2>
+        <p><a class="button" href="{% url 'add_doctor' %}">Register doctor</a></p>
+        {% for doctor in doctors %}
+            <p>{{ doctor.name }} — {{ doctor.specialization }}{% if not doctor.available %} (unavailable){% endif %}</p>
+        {% empty %}
+            <p>No doctors registered.</p>
+        {% endfor %}
+    </section>
+    <section>
+        <h2>Patients</h2>
+        <p><a class="button" href="{% url 'register_patient' %}">Register patient</a></p>
+        {% for patient in patients %}
+            <p>{{ patient.name }} — age {{ patient.age }}</p>
+        {% empty %}
+            <p>No patients registered.</p>
+        {% endfor %}
+    </section>
+</div>
+
+<section>
+    <h2>Appointments</h2>
+    <p><a class="button" href="{% url 'book_appointment' %}">Book appointment</a></p>
+    <table>
+        <thead>
+            <tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Reason</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.patient.name }}</td>
+                    <td>{{ appointment.doctor.name }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.reason }}</td>
+                    <td>
+                        <form method="post" action="{% url 'update_appointment_status' appointment.pk %}">
+                            {% csrf_token %}
+                            <select name="status" aria-label="Status for appointment {{ appointment.pk }}">
+                                {% for value, label in status_choices %}
+                                    <option value="{{ value }}" {% if appointment.status == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No appointments booked.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

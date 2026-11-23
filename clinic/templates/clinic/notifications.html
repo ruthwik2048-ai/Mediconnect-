@@ -1,0 +1,17 @@
+{% extends "clinic/base.html" %}
+{% block title %}Notifications | MediConnect{% endblock %}
+{% block content %}
+<h1>Notifications</h1>
+<form method="post" action="{% url 'mark_notifications_read' %}">
+    {% csrf_token %}
+    <button type="submit">Mark all as read</button>
+</form>
+{% for notification in notifications %}
+    <section>
+        <p>{{ notification.message }}</p>
+        <small>{{ notification.created_at }}{% if not notification.is_read %} — Unread{% endif %}</small>
+    </section>
+{% empty %}
+    <p>No notifications.</p>
+{% endfor %}
+{% endblock %}

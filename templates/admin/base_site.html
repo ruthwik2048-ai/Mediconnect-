@@ -1,0 +1,287 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('MEDICONNECT') }}{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('MEDICONNECT') }}</a></h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    :root {
+        --mc-teal: #0f766e;
+        --mc-coral: #e66a50;
+        --mc-amber: #d97706;
+        --mc-purple: #7c3aed;
+        --mc-ink: #3f2d32;
+    }
+
+    :root,
+    html[data-theme="light"],
+    html[data-theme="dark"],
+    html[data-theme="auto"] {
+        --primary: var(--mc-teal);
+        --primary-fg: #fff;
+        --secondary: #a64e43;
+        --accent: var(--mc-amber);
+        --body-fg: var(--mc-ink);
+        --body-bg: #fffaf2;
+        --body-quiet-color: #70565d;
+        --body-medium-color: #563c43;
+        --body-loud-color: #3f2d32;
+        --header-color: #fff;
+        --header-branding-color: #fff;
+        --header-bg: var(--mc-teal);
+        --header-link-color: #fff;
+        --breadcrumbs-fg: #563c43;
+        --breadcrumbs-link-fg: #115e59;
+        --breadcrumbs-bg: #ffedd5;
+        --link-fg: #115e59;
+        --link-hover-color: #b93828;
+        --link-selected-fg: var(--mc-teal);
+        --hairline-color: #f0d7c6;
+        --border-color: #e8cdbb;
+        --error-fg: #a63b32;
+        --message-debug-bg: #f1f5f9;
+        --message-info-bg: #e0f2fe;
+        --message-success-bg: #d1fae5;
+        --message-warning-bg: #fef3c7;
+        --message-error-bg: #fee2e2;
+        --darkened-bg: #fffaf2;
+        --selected-bg: #fce7f3;
+        --selected-row: #f0fdfa;
+        --button-fg: #fff;
+        --button-bg: var(--mc-teal);
+        --button-hover-bg: #0b5f59;
+        --default-button-bg: var(--mc-coral);
+        --default-button-hover-bg: #c65340;
+        --close-button-bg: #9c6570;
+        --close-button-hover-bg: #80515b;
+        color-scheme: light;
+    }
+
+    body {
+        color: var(--mc-ink);
+        background:
+            radial-gradient(ellipse at 8% 12%, rgba(251, 191, 36, .16), transparent 28rem),
+            radial-gradient(ellipse at 92% 18%, rgba(244, 114, 182, .12), transparent 25rem),
+            linear-gradient(135deg, #fffaf2, #fdf2f3 55%, #eefaf7);
+    }
+
+    #header {
+        color: white;
+        background: linear-gradient(110deg, #0f766e, #7c3aed 52%, #e66a50);
+        box-shadow: 0 5px 18px rgba(63, 45, 50, .18);
+    }
+
+    #user-tools .theme-toggle {
+        display: none;
+    }
+
+    #branding h1,
+    #branding h1 a:link,
+    #branding h1 a:visited,
+    #user-tools,
+    #user-tools a:link,
+    #user-tools a:visited {
+        color: white;
+    }
+
+    #user-tools a:hover {
+        color: #ffedd5;
+    }
+
+    #content h1,
+    #content h2,
+    #content h3 {
+        color: var(--mc-ink);
+    }
+
+    #container,
+    #main,
+    #content,
+    #content-main,
+    #changelist,
+    #changelist-form,
+    .change-form,
+    .form-row,
+    fieldset.module {
+        color: var(--mc-ink);
+        background-color: transparent;
+    }
+
+    #content a:link,
+    #content a:visited,
+    #nav-sidebar a:link,
+    #nav-sidebar a:visited {
+        color: var(--mc-teal);
+    }
+
+    #content a:hover,
+    #nav-sidebar a:hover {
+        color: var(--mc-coral);
+    }
+
+    #content .module,
+    #content .inline-group,
+    #content #changelist-filter,
+    #nav-sidebar {
+        overflow: hidden;
+        border: 1px solid #f0d7c6 !important;
+        outline: none !important;
+        border-radius: 12px;
+        color: var(--mc-ink) !important;
+        background: rgba(255, 255, 255, .96) !important;
+        box-shadow: 0 8px 24px rgba(86, 60, 67, .08);
+    }
+
+    #content .module h2,
+    #content .module caption,
+    #content .inline-group h2 {
+        color: white !important;
+        background: linear-gradient(100deg, var(--mc-teal), var(--mc-purple), var(--mc-coral)) !important;
+    }
+
+    #content .module caption a,
+    #content .module caption a:link,
+    #content .module caption a:visited {
+        color: white !important;
+    }
+
+    #content .module table,
+    #content .module table tbody,
+    #content .module table tbody tr,
+    #content .module table tbody td,
+    #content .module table tbody th {
+        color: var(--mc-ink) !important;
+        background: #fffaf2 !important;
+    }
+
+    #content .module table tbody tr:nth-child(even) {
+        background: #f0fdfa !important;
+    }
+
+    #content .module table a:link,
+    #content .module table a:visited {
+        color: #115e59 !important;
+    }
+
+    #content .module table a:hover {
+        color: #b93828 !important;
+    }
+
+    #content .module table caption a,
+    #content .module table caption a:link,
+    #content .module table caption a:visited {
+        color: white !important;
+    }
+
+    #content .module p,
+    #content .module h3,
+    #content .module li {
+        color: var(--mc-ink) !important;
+    }
+
+    #content .module .quiet,
+    #content .module .quiet a {
+        color: #70565d !important;
+    }
+
+    #content #changelist-filter h2 {
+        color: white !important;
+        background: linear-gradient(100deg, var(--mc-teal), var(--mc-purple)) !important;
+    }
+
+    #changelist .results,
+    #result_list {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    #result_list thead th {
+        background: #ecfdf5;
+    }
+
+    #result_list tbody tr:nth-child(even) {
+        background: #fffaf2;
+    }
+
+    #result_list tbody tr:hover {
+        background: #fce7df;
+    }
+
+    .breadcrumbs {
+        color: #563c43;
+        background: linear-gradient(90deg, #ffedd5, #fce7f3);
+    }
+
+    .breadcrumbs a:link,
+    .breadcrumbs a:visited {
+        color: #115e59;
+    }
+
+    .button,
+    input[type="submit"],
+    input[type="button"],
+    .submit-row input,
+    a.button {
+        border: 0;
+        border-radius: 7px;
+        color: white !important;
+        background: linear-gradient(120deg, var(--mc-teal), var(--mc-coral));
+        box-shadow: 0 4px 12px rgba(230, 106, 80, .2);
+    }
+
+    .object-tools a.addlink,
+    .object-tools a.addlink:link,
+    .object-tools a.addlink:visited,
+    #changelist .actions button,
+    #changelist .actions button:disabled {
+        border: 0 !important;
+        border-radius: 7px !important;
+        color: #fff !important;
+        background: #115e59 !important;
+        opacity: 1 !important;
+        text-shadow: none !important;
+        box-shadow: 0 4px 12px rgba(17, 94, 89, .22);
+    }
+
+    .object-tools a.addlink:hover,
+    #changelist .actions button:hover:not(:disabled) {
+        color: #fff !important;
+        background: #0b4844 !important;
+    }
+
+    .button:hover,
+    input[type="submit"]:hover,
+    input[type="button"]:hover,
+    .submit-row input:hover,
+    a.button:hover {
+        background: linear-gradient(120deg, #0b5f59, #c65340);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: var(--mc-teal);
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, .16);
+    }
+
+    .messagelist li.success {
+        border-left: 5px solid var(--mc-teal);
+        background: #d1fae5;
+    }
+
+    .messagelist li.warning {
+        border-left: 5px solid var(--mc-amber);
+        background: #fef3c7;
+    }
+
+    .messagelist li.error {
+        border-left: 5px solid #dc2626;
+        background: #fee2e2;
+    }
+</style>
+{% endblock %}

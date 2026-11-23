@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MediConnect{% endblock %}</title>
+    <style>
+        :root {
+            --ink: #3f2d32;
+            --navy: #563c43;
+            --teal: #0f766e;
+            --coral: #e66a50;
+            --amber: #d97706;
+            --pink: #db7a86;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+            margin: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(251, 191, 36, .20), transparent 24rem),
+                radial-gradient(circle at 90% 20%, rgba(244, 114, 182, .13), transparent 22rem),
+                linear-gradient(135deg, #fffaf2 0%, #fdf2f3 55%, #eefaf7 100%);
+            min-height: 100vh;
+        }
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.35rem;
+            max-width: 1160px;
+            margin: 1rem auto 0;
+            padding: .8rem 1.25rem;
+            border: 1px solid rgba(255, 255, 255, .75);
+            border-radius: 1rem;
+            background: linear-gradient(120deg, #0f766e, #d97706 58%, #e66a50);
+            box-shadow: 0 12px 30px rgba(115, 74, 62, .16);
+        }
+        header strong { margin-right: auto; font-size: 1.15rem; }
+        header a { color: white; text-decoration: none; font-weight: 700; }
+        header strong a { font-size: 1.25rem; }
+        header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+        main { max-width: 1160px; margin: auto; padding: 1.25rem 1rem 3rem; }
+        h1 { color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.04em; margin-bottom: .5rem; }
+        h2 { color: var(--navy); margin-top: 0; }
+        section {
+            background: rgba(255, 255, 255, .94);
+            border: 1px solid rgba(232, 205, 180, .90);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            margin: 1rem 0;
+            box-shadow: 0 10px 28px rgba(115, 74, 62, .08);
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+        .grid section:nth-child(1) { border-top: 5px solid var(--teal); }
+        .grid section:nth-child(2) { border-top: 5px solid var(--coral); }
+        label { display: block; font-weight: 700; margin-top: .75rem; }
+        input, select, textarea {
+            box-sizing: border-box;
+            max-width: 100%;
+            width: 100%;
+            margin-top: .25rem;
+            padding: .65rem .75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: .55rem;
+            background: #fffdf9;
+            color: var(--ink);
+        }
+        td select { width: auto; min-width: 8.5rem; }
+        button, .button {
+            display: inline-block;
+            border: 0;
+            border-radius: .55rem;
+            padding: .65rem 1rem;
+            color: white;
+            background: linear-gradient(135deg, var(--teal), var(--coral));
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 800;
+            box-shadow: 0 6px 14px rgba(230, 106, 80, .18);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        button:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 9px 18px rgba(230, 106, 80, .25); }
+        td button { padding: .45rem .65rem; }
+        .message {
+            padding: .8rem 1rem;
+            background: linear-gradient(90deg, #ffedd5, #ffe4e6);
+            border-left: 5px solid var(--coral);
+            border-radius: .65rem;
+            font-weight: 700;
+        }
+        .errorlist { color: #b91c1c; font-weight: 700; }
+        table { border-collapse: collapse; width: 100%; background: white; border-radius: .75rem; overflow: hidden; }
+        th { padding: .75rem .6rem; background: #ecfdf5; color: #115e59; border-bottom: 2px solid #99d6cf; text-align: left; }
+        td { padding: .75rem .6rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        tbody tr:hover { background: #f8fafc; }
+        small { color: #64748b; }
+        @media (max-width: 700px) {
+            header { margin: .5rem; gap: .8rem; }
+            main { padding-inline: .5rem; }
+            table { display: block; overflow-x: auto; font-size: .85rem; }
+            th, td { padding: .5rem .35rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <strong><a href="{% url 'dashboard' %}">MediConnect</a></strong>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'notifications' %}">Notifications</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+    </header>
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
